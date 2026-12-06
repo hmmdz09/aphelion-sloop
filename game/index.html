@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aphelion Sloop: Survey of the Glass Shoals</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="sr-landmark" aria-label="Game header">
+    <h1>Aphelion Sloop: Survey of the Glass Shoals</h1>
+  </header>
+  <main id="viewport-shell" aria-label="Interactive space and planetary survey viewport">
+    <canvas id="astrolabe-canvas" width="1280" height="800" tabindex="0" role="application"
+      aria-label="Aphelion Sloop space exploration game. Steer with WASD or Arrow keys, press E to pulse-scan, F to deploy the surface rover on a planet, M for the sector astrolabe chart and shipyard refits, P to pause."></canvas>
+    <p id="live-telemetry" class="sr-only" role="status" aria-live="polite">Initializing survey instruments...</p>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

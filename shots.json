@@ -1,0 +1,5 @@
+[
+  { "name": "1-orbital-scan.jpg", "query": "?shot=orbital&seed=7" },
+  { "name": "2-surface-rover.jpg", "query": "?shot=surface&seed=7" },
+  { "name": "3-sector-chart.jpg", "query": "?shot=chart&seed=7" }
+]
