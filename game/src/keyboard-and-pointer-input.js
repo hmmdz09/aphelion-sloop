@@ -1,22 +1,22 @@
-// Keyboard, mouse, and clickable canvas region input manager with pointer-cursor affordance.
-import { VIEWPORT_HEIGHT, VIEWPORT_WIDTH } from './seeded-rng.js';
+// Keyboard, pointer, right-click waypoint, and clickable region controller with accessible cursor affordances.
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from './seeded-prng.js';
 
-export function createControlsManager(canvas) {
+export function createExpeditionInputController(canvas) {
   const heldKeys = new Set();
   const queuedActions = [];
   const interactiveRegions = [];
-  const pointer = { x: VIEWPORT_WIDTH / 2, y: VIEWPORT_HEIGHT / 2, down: false, hoveredId: null };
+  const pointer = { x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT / 2, down: false, hoveredId: null };
 
-  function toCanvasCoords(clientX, clientY) {
+  function toLogicalCoords(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return { x: 0, y: 0 };
     return {
-      x: ((clientX - rect.left) / rect.width) * VIEWPORT_WIDTH,
-      y: ((clientY - rect.top) / rect.height) * VIEWPORT_HEIGHT,
+      x: ((clientX - rect.left) / rect.width) * CANVAS_WIDTH,
+      y: ((clientY - rect.top) / rect.height) * CANVAS_HEIGHT,
     };
   }
 
-  function updateHoverCursor() {
+  function refreshCursorAffordance() {
     let hit = null;
     for (let i = interactiveRegions.length - 1; i >= 0; i -= 1) {
       const r = interactiveRegions[i];
@@ -64,22 +64,22 @@ export function createControlsManager(canvas) {
   });
 
   canvas.addEventListener('pointermove', (e) => {
-    const pt = toCanvasCoords(e.clientX, e.clientY);
+    const pt = toLogicalCoords(e.clientX, e.clientY);
     pointer.x = pt.x;
     pointer.y = pt.y;
-    updateHoverCursor();
+    refreshCursorAffordance();
   });
 
   canvas.addEventListener('pointerdown', (e) => {
     canvas.focus({ preventScroll: true });
-    const pt = toCanvasCoords(e.clientX, e.clientY);
+    const pt = toLogicalCoords(e.clientX, e.clientY);
     pointer.x = pt.x;
     pointer.y = pt.y;
     pointer.down = true;
-    updateHoverCursor();
+    refreshCursorAffordance();
 
     if (e.button === 2) {
-      queuedActions.push({ type: 'scan' });
+      queuedActions.push({ type: 'right_click', x: pt.x, y: pt.y });
       return;
     }
 
@@ -107,7 +107,7 @@ export function createControlsManager(canvas) {
     setInteractiveRegions(regions) {
       interactiveRegions.length = 0;
       for (const r of regions) interactiveRegions.push(r);
-      updateHoverCursor();
+      refreshCursorAffordance();
     },
     readContinuous() {
       const left = heldKeys.has('KeyA') || heldKeys.has('ArrowLeft');
